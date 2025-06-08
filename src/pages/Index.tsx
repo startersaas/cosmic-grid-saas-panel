@@ -28,36 +28,36 @@ const Index = () => {
 
   const toggleDarkMode = () => {
     setDarkMode(!darkMode);
-    document.documentElement.classList.toggle('light');
+    document.documentElement.classList.toggle('dark');
   };
 
-  const PricingCard = ({ plan, price, features, isPopular = false }) => {
+  const PricingCard = ({ plan, price, features, gradient = "gradient-card", isPopular = false }) => {
     const [isExpanded, setIsExpanded] = useState(false);
 
     return (
       <div 
-        className={`crt-panel hover-3d cursor-pointer p-6 transition-all duration-300 ${
-          isPopular ? 'bg-gradient-to-br from-accent/20 to-primary/10' : ''
+        className={`${gradient} hover-3d cursor-pointer p-8 rounded-3xl transition-all duration-500 ${
+          isPopular ? 'ring-4 ring-white/30' : ''
         }`}
         onMouseEnter={() => setIsExpanded(true)}
         onMouseLeave={() => setIsExpanded(false)}
       >
-        <div className="scroll-reveal">
-          <h3 className="crt-text text-xl font-bold mb-2">{plan}</h3>
-          <div className="crt-text text-3xl font-mono mb-4">${price}</div>
+        <div className="scroll-reveal text-white">
+          <h3 className="text-huge text-glow mb-4">{plan}</h3>
+          <div className="text-mega text-glow mb-6">${price}</div>
           
-          <div className={`transition-all duration-300 overflow-hidden ${
+          <div className={`transition-all duration-500 overflow-hidden ${
             isExpanded ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
           }`}>
-            <ul className="space-y-2 mb-6">
+            <ul className="space-y-3 mb-8">
               {features.map((feature, index) => (
-                <li key={index} className="crt-text text-sm flex items-center">
-                  <span className="text-primary mr-2">▶</span>
+                <li key={index} className="text-big text-white/90 flex items-center">
+                  <span className="text-white mr-3 text-xl">▶</span>
                   {feature}
                 </li>
               ))}
             </ul>
-            <button className="w-full bg-primary/20 hover:bg-primary/30 border border-primary crt-text py-2 px-4 transition-colors neon-glow">
+            <button className="w-full glass-effect text-white py-4 px-8 text-big rounded-xl transition-all duration-300 hover:bg-white/20">
               TRY NOW
             </button>
           </div>
@@ -74,33 +74,33 @@ const Index = () => {
   ];
 
   return (
-    <div className={`min-h-screen ${darkMode ? '' : 'light'}`}>
+    <div className={`min-h-screen bg-white ${darkMode ? 'dark' : ''}`}>
       {/* Header */}
-      <header className="sticky top-0 z-50 crt-panel border-t-0 border-l-0 border-r-0">
-        <div className="flex items-center justify-between p-4">
+      <header className="sticky top-0 z-50 glass-effect">
+        <div className="flex items-center justify-between p-6">
           <div className="scroll-reveal">
-            <h1 className="crt-text text-2xl font-bold">QUANTUM.GRID</h1>
+            <h1 className="text-huge text-gray-900 font-black">QUANTUM.GRID</h1>
           </div>
           <button 
             onClick={() => setDrawerOpen(true)}
-            className="crt-text hover:text-primary transition-colors"
+            className="text-gray-900 hover:text-purple-600 transition-colors p-2"
           >
-            <Menu size={24} />
+            <Menu size={32} />
           </button>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="h-screen grid-section flex items-center justify-center relative overflow-hidden">
-        <div className="crt-panel p-12 max-w-2xl mx-4 text-center bg-gradient-to-br from-accent/20 to-primary/10">
+      <section className="min-h-screen gradient-section flex items-center justify-center relative overflow-hidden">
+        <div className="glass-effect p-16 max-w-4xl mx-8 text-center rounded-3xl">
           <div className="scroll-reveal">
-            <h2 className="crt-text text-5xl font-bold mb-6">
+            <h2 className="text-ultra text-white text-glow mb-8">
               FUTURE IS NOW
             </h2>
-            <p className="crt-text text-xl mb-8 opacity-80">
+            <p className="text-big text-white/90 mb-12 text-glow">
               Advanced SaaS solutions for the next generation
             </p>
-            <button className="bg-primary/20 hover:bg-primary/30 border border-primary crt-text py-3 px-8 transition-colors neon-glow text-lg">
+            <button className="glass-effect text-white py-6 px-12 text-big rounded-2xl transition-all duration-300 hover:bg-white/20 hover:scale-105">
               INITIALIZE SYSTEM
             </button>
           </div>
@@ -108,45 +108,48 @@ const Index = () => {
       </section>
 
       {/* Pricing Section */}
-      <section className="grid-section py-16">
-        <div className="container mx-auto px-4">
-          <div className="scroll-reveal text-center mb-12">
-            <h3 className="crt-text text-3xl font-bold mb-4">SELECT PROTOCOL</h3>
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-8">
+          <div className="scroll-reveal text-center mb-16">
+            <h3 className="text-mega text-gray-900 mb-6">SELECT PROTOCOL</h3>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-1 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <PricingCard 
               plan="BASIC"
               price="29"
               features={["Core Systems", "Basic Support", "Standard Security"]}
+              gradient="gradient-card"
             />
             <PricingCard 
               plan="PREMIUM"
               price="79"
               features={["Advanced Systems", "Priority Support", "Enhanced Security", "Analytics Dashboard"]}
+              gradient="gradient-card-2"
               isPopular={true}
             />
             <PricingCard 
               plan="PRO"
               price="149"
               features={["Full Systems Access", "24/7 Support", "Maximum Security", "Custom Integration", "Dedicated Manager"]}
+              gradient="gradient-card-3"
             />
           </div>
         </div>
       </section>
 
       {/* Testimonials */}
-      <section className="grid-section py-16 overflow-hidden">
-        <div className="scroll-reveal text-center mb-8">
-          <h3 className="crt-text text-3xl font-bold">USER FEEDBACK</h3>
+      <section className="py-24 overflow-hidden bg-gray-50">
+        <div className="scroll-reveal text-center mb-12">
+          <h3 className="text-mega text-gray-900">USER FEEDBACK</h3>
         </div>
         
         <div className="relative">
           <div className="infinite-scroll flex space-x-8 whitespace-nowrap">
             {[...testimonials, ...testimonials].map((testimonial, index) => (
-              <div key={index} className="crt-panel p-6 min-w-80 inline-block">
-                <p className="crt-text mb-4">"{testimonial.text}"</p>
-                <div className="crt-text text-sm opacity-70">
+              <div key={index} className="gradient-card p-8 min-w-96 inline-block rounded-2xl">
+                <p className="text-big text-white mb-6">"{testimonial.text}"</p>
+                <div className="text-white/80 text-xl">
                   {testimonial.name} - {testimonial.role}
                 </div>
               </div>
@@ -156,19 +159,19 @@ const Index = () => {
       </section>
 
       {/* Footer */}
-      <footer className="grid-section py-16 border-b-0">
-        <div className="container mx-auto px-4 text-center">
-          <div className="scroll-reveal space-y-8">
+      <footer className="py-24 bg-white">
+        <div className="container mx-auto px-8 text-center">
+          <div className="scroll-reveal space-y-12">
             <div className="grid md:grid-cols-4 gap-8">
               {['SYSTEMS', 'PROTOCOLS', 'SECURITY', 'SUPPORT'].map((section, index) => (
-                <div key={index} className="crt-panel p-4 hover:neon-glow transition-all cursor-pointer">
-                  <h4 className="crt-text font-bold mb-2">{section}</h4>
-                  <div className="crt-text text-sm opacity-70">Access {section.toLowerCase()}</div>
+                <div key={index} className={`gradient-card-${(index % 3) + 1} p-8 rounded-2xl hover:scale-105 transition-all duration-300 cursor-pointer`}>
+                  <h4 className="text-huge text-white mb-4">{section}</h4>
+                  <div className="text-white/80 text-xl">Access {section.toLowerCase()}</div>
                 </div>
               ))}
             </div>
             
-            <div className="crt-text opacity-60 text-sm">
+            <div className="text-gray-600 text-xl">
               © 2024 QUANTUM.GRID - ALL SYSTEMS OPERATIONAL
             </div>
           </div>
@@ -176,33 +179,33 @@ const Index = () => {
       </footer>
 
       {/* Fixed Controls */}
-      <div className="fixed bottom-4 left-4 z-50 space-y-2">
+      <div className="fixed bottom-6 left-6 z-50 space-y-4">
         <button
           onClick={toggleDarkMode}
-          className="crt-panel p-3 crt-text hover:neon-glow transition-all block"
+          className="glass-effect p-4 text-gray-900 hover:bg-white/20 transition-all rounded-2xl"
         >
-          {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+          {darkMode ? <Sun size={24} /> : <Moon size={24} />}
         </button>
         
         <button
           onClick={() => setRocketPanelOpen(!rocketPanelOpen)}
-          className="crt-panel p-3 crt-text hover:neon-glow transition-all block"
+          className="glass-effect p-4 text-gray-900 hover:bg-white/20 transition-all rounded-2xl"
         >
-          <Rocket size={20} />
+          <Rocket size={24} />
         </button>
 
         {/* Rocket Panel */}
-        <div className={`rocket-panel crt-panel p-4 w-48 ${rocketPanelOpen ? 'open' : ''}`}>
-          <div className="space-y-2">
+        <div className={`rocket-panel rounded-2xl p-6 w-56 ${rocketPanelOpen ? 'open' : ''}`}>
+          <div className="space-y-3">
             {[
               { icon: User, text: 'SIGNUP' },
               { icon: User, text: 'LOGIN' },
               { icon: CreditCard, text: 'REGISTER' },
               { icon: MessageCircle, text: 'ADMIN CHAT' }
             ].map((item, index) => (
-              <button key={index} className="w-full flex items-center space-x-2 crt-text hover:bg-primary/10 p-2 transition-colors">
-                <item.icon size={16} />
-                <span className="text-sm">{item.text}</span>
+              <button key={index} className="w-full flex items-center space-x-3 text-white hover:bg-white/10 p-3 rounded-xl transition-colors">
+                <item.icon size={20} />
+                <span className="text-lg">{item.text}</span>
               </button>
             ))}
           </div>
@@ -212,38 +215,38 @@ const Index = () => {
       {/* Drawer */}
       <div className={`fixed inset-0 z-50 ${drawerOpen ? '' : 'pointer-events-none'}`}>
         <div 
-          className={`absolute inset-0 bg-background/80 backdrop-blur-sm transition-opacity ${
+          className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity ${
             drawerOpen ? 'opacity-100' : 'opacity-0'
           }`}
           onClick={() => setDrawerOpen(false)}
         />
         
-        <div className={`absolute right-0 top-0 h-full w-80 crt-panel border-l transform transition-transform ${
+        <div className={`absolute right-0 top-0 h-full w-96 glass-effect transform transition-transform ${
           drawerOpen ? 'translate-x-0' : 'translate-x-full'
         }`}>
-          <div className="p-6">
-            <div className="flex items-center justify-between mb-8">
-              <div className="flex items-center space-x-2">
-                <Github size={20} className="crt-text" />
-                <span className="crt-text font-bold">CONTROL PANEL</span>
+          <div className="p-8">
+            <div className="flex items-center justify-between mb-12">
+              <div className="flex items-center space-x-3">
+                <Github size={24} className="text-gray-900" />
+                <span className="text-huge text-gray-900 font-bold">CONTROL PANEL</span>
               </div>
-              <button onClick={() => setDrawerOpen(false)} className="crt-text">
-                <X size={20} />
+              <button onClick={() => setDrawerOpen(false)} className="text-gray-900 p-2">
+                <X size={24} />
               </button>
             </div>
             
-            <nav className="space-y-4">
+            <nav className="space-y-6">
               {[
                 { icon: User, text: 'User Profile', desc: 'Manage account settings' },
                 { icon: CreditCard, text: 'Plans & Billing', desc: 'Subscription management' },
                 { icon: Users, text: 'Teams', desc: 'Collaborate with others' },
               ].map((item, index) => (
-                <div key={index} className="crt-panel p-4 hover:neon-glow transition-all cursor-pointer">
-                  <div className="flex items-start space-x-3">
-                    <item.icon size={20} className="crt-text mt-1" />
+                <div key={index} className="gradient-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 cursor-pointer">
+                  <div className="flex items-start space-x-4">
+                    <item.icon size={24} className="text-white mt-1" />
                     <div>
-                      <div className="crt-text font-semibold">{item.text}</div>
-                      <div className="crt-text text-sm opacity-70">{item.desc}</div>
+                      <div className="text-white font-semibold text-xl">{item.text}</div>
+                      <div className="text-white/80 text-lg">{item.desc}</div>
                     </div>
                   </div>
                 </div>

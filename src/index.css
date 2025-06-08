@@ -3,76 +3,73 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Futuristic CRT Design System */
+/* Uiverse.io inspired Design System */
 
 @layer base {
   :root {
-    --background: 240 10% 4%;
-    --foreground: 120 100% 50%;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
 
-    --card: 240 6% 10%;
-    --card-foreground: 120 100% 50%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
 
-    --popover: 240 6% 10%;
-    --popover-foreground: 120 100% 50%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
 
-    --primary: 120 100% 50%;
-    --primary-foreground: 240 10% 4%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 240 6% 15%;
-    --secondary-foreground: 120 100% 50%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
 
-    --muted: 240 6% 15%;
-    --muted-foreground: 120 60% 60%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
 
-    --accent: 270 100% 50%;
-    --accent-foreground: 240 10% 4%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 120 100% 20%;
-    --input: 240 6% 15%;
-    --ring: 120 100% 50%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 262 83% 58%;
 
-    --radius: 0.125rem;
+    --radius: 0.75rem;
 
-    /* Custom CRT colors */
-    --crt-green: 120 100% 50%;
-    --crt-glow: 120 100% 70%;
-    --neon-purple: 270 100% 50%;
-    --grid-line: 120 100% 20%;
+    /* Custom purple gradients */
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --gradient-purple: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-pink: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   }
 
-  .light {
-    --background: 0 0% 98%;
-    --foreground: 120 100% 25%;
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 95%;
-    --card-foreground: 120 100% 25%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 95%;
-    --popover-foreground: 120 100% 25%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 120 100% 25%;
+    --primary: 262 83% 58%;
     --primary-foreground: 0 0% 98%;
 
-    --secondary: 0 0% 90%;
-    --secondary-foreground: 120 100% 25%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 90%;
-    --muted-foreground: 120 60% 40%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
 
-    --accent: 270 100% 40%;
+    --accent: 240 3.7% 15.9%;
     --accent-foreground: 0 0% 98%;
 
-    --border: 120 100% 80%;
-    --input: 0 0% 90%;
-    --ring: 120 100% 25%;
-
-    --crt-green: 120 100% 25%;
-    --crt-glow: 120 100% 50%;
-    --grid-line: 120 100% 80%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 262 83% 58%;
   }
 }
 
@@ -82,61 +79,50 @@
   }
 
   body {
-    @apply bg-background text-foreground font-mono;
-    background-image: url('/lovable-uploads/0de41354-d6d9-43da-a6ea-78f1151bbbbf.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, hsl(var(--crt-green) / 0.1), hsl(var(--neon-purple) / 0.1));
-    pointer-events: none;
-    z-index: -1;
+    @apply bg-white text-foreground font-mono;
+    background: white;
   }
 }
 
 @layer components {
-  .crt-panel {
-    @apply relative bg-card/80 backdrop-blur-sm border border-border;
-    box-shadow: 
-      inset 0 0 20px hsl(var(--crt-glow) / 0.1),
-      0 0 10px hsl(var(--crt-glow) / 0.2);
+  .gradient-section {
+    @apply relative overflow-hidden;
+    background: var(--gradient-purple);
   }
 
-  .crt-text {
-    @apply text-foreground;
-    text-shadow: 0 0 5px hsl(var(--crt-glow) / 0.5);
+  .gradient-card {
+    @apply relative overflow-hidden rounded-2xl;
+    background: var(--gradient-1);
   }
 
-  .grid-section {
-    @apply border-r border-b border-border;
+  .gradient-card-2 {
+    @apply relative overflow-hidden rounded-2xl;
+    background: var(--gradient-2);
   }
 
-  .neon-glow {
-    box-shadow: 0 0 20px hsl(var(--crt-glow) / 0.3);
+  .gradient-card-3 {
+    @apply relative overflow-hidden rounded-2xl;
+    background: var(--gradient-3);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
   }
 
   .hover-3d {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     transform-style: preserve-3d;
   }
 
   .hover-3d:hover {
-    transform: translateY(-10px) rotateX(5deg);
-    box-shadow: 0 20px 40px hsl(var(--crt-glow) / 0.3);
+    transform: translateY(-20px) rotateX(10deg) scale(1.05);
+    box-shadow: 0 30px 60px rgba(102, 126, 234, 0.4);
   }
 
   .scroll-reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .scroll-reveal.revealed {
@@ -145,7 +131,7 @@
   }
 
   .infinite-scroll {
-    animation: scroll-left 30s linear infinite;
+    animation: scroll-left 40s linear infinite;
   }
 
   @keyframes scroll-left {
@@ -156,11 +142,41 @@
   .rocket-panel {
     transform: translateY(100%);
     opacity: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--gradient-purple);
   }
 
   .rocket-panel.open {
     transform: translateY(0);
     opacity: 1;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-xl bg-white/10 border border-white/20;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-ultra {
+    font-size: clamp(3rem, 8vw, 8rem);
+    line-height: 0.9;
+    font-weight: 900;
+  }
+
+  .text-mega {
+    font-size: clamp(2rem, 6vw, 6rem);
+    line-height: 0.9;
+    font-weight: 800;
+  }
+
+  .text-huge {
+    font-size: clamp(1.5rem, 4vw, 4rem);
+    line-height: 1.1;
+    font-weight: 700;
+  }
+
+  .text-big {
+    font-size: clamp(1.25rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 600;
   }
 }
